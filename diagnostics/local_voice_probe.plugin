@@ -2,7 +2,7 @@ __id__ = "local_voice_probe"
 __name__ = "Local Voice · Проверка совместимости"
 __description__ = "Проверяет доступность компонентов интерфейса без доступа к переписке."
 __author__ = "AyuGram Local Voice"
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 from base_plugin import BasePlugin
 from hook_utils import find_class
@@ -18,7 +18,7 @@ class LocalVoiceProbe(BasePlugin):
             component = find_class(name)
             if component is None:
                 raise RuntimeError("Компонент отсутствует: " + name)
-            available = {str(method.getName()) for method in component.getMethods()}
+            available = {method for method in required if callable(getattr(component, method, None))}
             missing = required - available
             if missing:
                 raise RuntimeError(name + ": " + ", ".join(sorted(missing)))
