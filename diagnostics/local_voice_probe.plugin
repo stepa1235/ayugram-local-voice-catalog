@@ -1,0 +1,25 @@
+__id__ = "local_voice_probe"
+__name__ = "Local Voice · Проверка совместимости"
+__description__ = "Проверяет доступность компонентов интерфейса без доступа к переписке."
+__author__ = "AyuGram Local Voice"
+__version__ = "0.1.0"
+
+from base_plugin import BasePlugin
+from hook_utils import find_class
+
+
+class LocalVoiceProbe(BasePlugin):
+    def on_plugin_load(self):
+        components = {
+            "org.telegram.ui.Components.TranscribeButton": {"onTap", "draw", "onTouch"},
+            "org.telegram.ui.Cells.ChatMessageCell": {"getMessageObject"},
+        }
+        for name, required in components.items():
+            component = find_class(name)
+            if component is None:
+                raise RuntimeError("Компонент отсутствует: " + name)
+            available = {str(method.getName()) for method in component.getMethods()}
+            missing = required - available
+            if missing:
+                raise RuntimeError(name + ": " + ", ".join(sorted(missing)))
+        self.log("Local Voice: UI compatibility probe passed")
