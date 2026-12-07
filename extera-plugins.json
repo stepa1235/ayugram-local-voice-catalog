@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "name": "AyuGram Local Voice",
+  "plugins": [
+    {
+      "id": "local_voice_probe",
+      "name": "Local Voice · Проверка совместимости",
+      "description": "Проверяет доступность компонентов интерфейса без доступа к переписке.",
+      "author": "AyuGram Local Voice",
+      "version": "0.1.0",
+      "file": "diagnostics/local_voice_probe.plugin",
+      "sha256": "55c62c1cbb0a972357c85ca5b88459fed66a012eabdb9170e046c5b64e044263",
+      "size": 1149
+    }
+  ]
+}
